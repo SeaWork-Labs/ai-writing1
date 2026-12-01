@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="docx-page-size" content="A4">
+  <title>公文写作模板（函 · 条例）与国标格式要求</title>
+  <style>
+  /* --- CSS @page 页面模型（GB/T 9704 页脚页码 — 1 —） --- */
+  @page {
+    @bottom-center { content: "— " counter(page) " —"; }
+  }
+
+  :root {
+    /* ==== design tokens（formal-government / GB/T 9704）==== */
+    --typography-fontFamily-heading: "方正小标宋简体", "小标宋", SimSun;
+    --typography-fontFamily-subheading: "黑体", SimHei;
+    --typography-fontFamily-body: "仿宋", FangSong, FangSong_GB2312;
+    --typography-fontFamily-number: "Times New Roman", serif;
+    --typography-fontSize-title: 22pt;
+    --typography-fontSize-h1: 16pt;
+    --typography-fontSize-h2: 14pt;
+    --typography-fontSize-h3: 14pt;
+    --typography-fontSize-body: 14pt;
+    --typography-fontSize-caption: 12pt;
+    --typography-lineHeight-title: 1.5;
+    --typography-lineHeight-body: 1.5;
+    --typography-lineHeight-dense: 1.25;
+    --typography-fontWeight-heading: bold;
+    --typography-fontWeight-body: normal;
+    --color-primary: #003087;
+    --color-secondary: #c8102e;
+    --color-text: #000000;
+    --color-heading: #000000;
+    --color-border: #cc0000;
+    --color-background: #ffffff;
+    --spacing-paragraph: 0em;
+    --spacing-paragraphAfter: 0em;
+    --spacing-indent: 2em;
+    --spacing-sectionGap: 1em;
+    --spacing-listItemGap: 0.25em;
+    --layout-marginTop: 3.7cm;
+    --layout-marginBottom: 3.5cm;
+    --layout-marginLeft: 2.8cm;
+    --layout-marginRight: 2.6cm;
+    --layout-pageSize: A4;
+    --layout-headerHeight: 2.0cm;
+    --layout-footerHeight: 1.5cm;
+
+    /* ==== 本地别名映射（禁止裸值，仅 var(--token, fallback) 形式）==== */
+    --ff-heading: var(--typography-fontFamily-heading, "方正小标宋简体", "小标宋", SimSun);
+    --ff-subheading: var(--typography-fontFamily-subheading, "黑体", SimHei);
+    --ff-body: var(--typography-fontFamily-body, "仿宋", FangSong);
+    --ff-number: var(--typography-fontFamily-number, "Times New Roman", serif);
+    --fs-title: var(--typography-fontSize-title, 22pt);
+    --fs-h1: var(--typography-fontSize-h1, 16pt);
+    --fs-h2: var(--typography-fontSize-h2, 14pt);
+    --fs-body: var(--typography-fontSize-body, 14pt);
+    --fs-caption: var(--typography-fontSize-caption, 12pt);
+    --lh-title: var(--typography-lineHeight-title, 1.5);
+    --lh-body: var(--typography-lineHeight-body, 1.5);
+    --lh-dense: var(--typography-lineHeight-dense, 1.25);
+    --fw-heading: var(--typography-fontWeight-heading, bold);
+    --fw-body: var(--typography-fontWeight-body, normal);
+    --color-primary: var(--color-primary, #003087);
+    --color-secondary: var(--color-secondary, #c8102e);
+    --color-text: var(--color-text, #000000);
+    --color-heading: var(--color-heading, #000000);
+    --color-border: var(--color-border, #cc0000);
+    --color-bg: var(--color-background, #ffffff);
+    --color-gov-red: var(--color-border, #cc0000);
+    --color-table-head: var(--palette-blue-50, #eef2f8);
+    --color-table-border: var(--color-text, #000000);
+    --color-shade: var(--palette-grey-50, #f2f2f2);
+    --color-note-bg: var(--palette-blue-50, #eef4fb);
+    --color-danger-bg: var(--palette-red-50, #fdf0f0);
+    --spacing-paragraph: var(--spacing-paragraph, 0em);
+    --spacing-paragraphAfter: var(--spacing-paragraphAfter, 0em);
+    --spacing-indent: var(--spacing-indent, 2em);
+    --spacing-section: var(--spacing-sectionGap, 1em);
+    --spacing-block: var(--spacing-sectionGap, 1em);
+    --spacing-list: var(--spacing-listItemGap, 0.25em);
+    --spacing-redline: var(--palette-spacing-redline, 0.8em);
+    --spacing-issuer: var(--palette-spacing-issuer, 0.3em);
+    --spacing-small: var(--palette-spacing-small, 0.5em);
+    --spacing-list-indent: var(--palette-spacing-list-indent, 1.5em);
+    --spacing-cell: var(--palette-spacing-cell, 0.35em 0.5em);
+    --spacing-card: var(--palette-spacing-card, 0.5em 0.8em);
+    --spacing-card-lg: var(--palette-spacing-card-lg, 0.6em 0.8em);
+    --page-content-width: var(--layout-contentWidth, 15.6cm);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--ff-body);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--color-text);
+    background: var(--color-bg);
+    max-width: var(--page-content-width, 15.6cm);
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0;
+  }
+
+  /* ==== 红头区（GB/T 9704 版式示例）==== */
+  .gov-doc-header { margin-bottom: var(--spacing-section); }
+  .doc-redline { border: none; border-top: 3px solid var(--color-gov-red); margin: var(--spacing-redline) 0; }
+  .doc-issuer { text-align: center; color: var(--color-gov-red); font-size: var(--fs-title); font-family: var(--ff-heading); font-weight: var(--fw-heading); line-height: var(--lh-title); margin: var(--spacing-issuer) 0; }
+  .issuer-name { display: block; text-align: center; color: var(--color-gov-red); font-size: var(--fs-title); font-family: var(--ff-heading); font-weight: var(--fw-heading); }
+  .issuer-type { display: block; text-align: center; color: var(--color-gov-red); font-size: calc(var(--fs-title) * 0.7); font-family: var(--ff-heading); font-weight: var(--fw-heading); }
+  .doc-number-line { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); text-indent: 0; text-align: left; margin-top: var(--spacing-small); }
+  .doc-caption { font-family: var(--ff-body); font-size: var(--fs-caption); line-height: var(--lh-dense); color: var(--color-text); text-indent: 0; text-align: left; }
+
+  /* ==== 标题区 ==== */
+  .gov-doc-title { text-align: center; font-family: var(--ff-heading); font-size: var(--fs-title); font-weight: var(--fw-heading); color: var(--color-heading); line-height: var(--lh-title); text-indent: 0; margin: var(--spacing-section) 0 var(--spacing-block); }
+
+  /* ==== 目录 ==== */
+  .doc-toc { margin: var(--spacing-section) 0; }
+  .toc-title { font-family: var(--ff-subheading); font-weight: var(--fw-heading); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-heading); text-indent: 0; text-align: center; margin-bottom: var(--spacing-list); }
+  .toc-list { margin: 0; padding-left: 0; list-style: none; }
+  .toc-list li { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); text-indent: 0; text-align: left; margin-bottom: var(--spacing-list); }
+  .toc-list a { color: var(--color-text); text-decoration: none; }
+
+  /* ==== 正文 ==== */
+  .gov-doc-body h2 { font-family: var(--ff-subheading); font-size: var(--fs-h2); font-weight: var(--fw-heading); color: var(--color-heading); line-height: var(--lh-body); text-indent: 0; text-align: left; margin-top: var(--spacing-section); margin-bottom: var(--spacing-paragraphAfter); }
+  .gov-doc-body h3 { font-family: var(--ff-subheading); font-size: var(--fs-body); font-weight: var(--fw-heading); color: var(--color-heading); line-height: var(--lh-body); text-indent: 0; text-align: left; margin-top: var(--spacing-block); margin-bottom: var(--spacing-paragraphAfter); }
+  .gov-doc-body p { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); text-indent: var(--spacing-indent); text-align: justify; margin-bottom: var(--spacing-paragraphAfter); }
+  .gov-doc-body ul { margin: var(--spacing-block) 0; padding-left: var(--spacing-list-indent); }
+  .gov-doc-body li { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); text-indent: 0; text-align: justify; margin-bottom: var(--spacing-list); }
+
+  /* ==== 数据表格 ==== */
+  .doc-table { width: 100%; border-collapse: collapse; margin: var(--spacing-block) 0; }
+  .doc-table th, .doc-table td { border: 1px solid var(--color-table-border); padding: var(--spacing-cell); font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-dense); color: var(--color-text); text-align: left; }
+  .doc-table th { font-family: var(--ff-subheading); font-weight: var(--fw-heading); background: var(--color-table-head); text-align: center; }
+  .doc-table td { vertical-align: top; }
+
+  /* ==== 强调卡片（单列 table 承载多段落：title 栏 + 内容区）==== */
+  .doc-note-card, .doc-template-card { width: 100%; border-collapse: collapse; margin: var(--spacing-block) 0; }
+  .doc-note-card th { border-left: 4px solid var(--color-primary); background: var(--color-table-head); }
+  .doc-note-card td { border-left: 4px solid var(--color-primary); background: var(--color-note-bg); }
+  .doc-template-card th { border: 1px solid var(--color-table-border); background: var(--color-table-head); }
+  .doc-template-card td { border: 1px solid var(--color-table-border); background: var(--color-shade); }
+  .doc-note-card th, .doc-note-card td, .doc-template-card th, .doc-template-card td { padding: var(--spacing-card); }
+  .doc-note-card th, .doc-template-card th { font-family: var(--ff-subheading); font-weight: var(--fw-heading); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-heading); text-align: center; }
+  .doc-note-card p, .doc-template-card p { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); text-indent: 0; text-align: left; margin-bottom: 0; }
+
+  /* ==== 段落级强调（danger 提示，带左边框）==== */
+  .doc-danger { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); text-indent: 0; text-align: left; border-left: 3px solid var(--color-secondary); background: var(--color-danger-bg); padding: var(--spacing-card); margin: var(--spacing-block) 0; }
+
+  /* ==== 落款区 ==== */
+  .doc-footer-sign { margin-top: var(--spacing-section); }
+  .issuer-sign { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); text-indent: 0; text-align: right; margin-bottom: var(--spacing-issuer); }
+  .doc-date { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); text-indent: 0; text-align: right; }
+
+  /* ==== 版记区 ==== */
+  .doc-copy-info { margin-top: var(--spacing-section); font-family: var(--ff-body); font-size: var(--fs-caption); line-height: var(--lh-dense); color: var(--color-text); text-indent: 0; text-align: left; border-top: 1px solid var(--color-border); padding-top: var(--spacing-small); }
+  </style>
+</head>
+<body>
+  <section role="body" data-margin-top="3.7cm" data-margin-bottom="3.5cm" data-margin-left="2.8cm" data-margin-right="2.6cm">
+
+    <!-- 红头区：GB/T 9704 版式示例 -->
+    <header class="gov-doc-header">
+      <hr class="doc-redline">
+      <div class="doc-issuer">
+        <span class="issuer-name">×××××（发文机关全称）</span>
+        <span class="issuer-type">函</span>
+      </div>
+      <hr class="doc-redline">
+      <p class="doc-number-line">×××〔20××〕××号　　（示例）</p>
+      <p class="doc-caption">【版式示例】发文机关标志（红头）：红色小标宋大字居中。信函格式（函）为机关全称＋"函"字样；文件格式（通知/请示/报告等正式文件）为机关全称＋"文件"，**文种不得单独挂一行**。发文字号位于红头下空二行、居中，年份用六角括号〔〕括注，序号不编虚位。上行文时于版头右侧并列"签发人"。docx 交付细则见 standard_templates.md 1.11。</p>
+    </header>
+
+    <!-- 主标题 -->
+    <h1 class="gov-doc-title">公文写作模板（函 · 条例）与国标格式要求</h1>
+
+    <!-- 适用范围说明 -->
+    <table class="doc-note-card">
+      <thead>
+        <tr><th>适用范围</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>
+          <p>&nbsp;&nbsp;<strong>适用范围：</strong>党政机关、企事业单位常用公文写作。本模板依据 GB/T 9704-2012《党政机关公文格式》与《党政机关公文处理工作条例》（中办发〔2012〕14号）编制，并参考实际公文样例（函、条例）整理。</p>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <!-- 目录 -->
+    <nav class="doc-toc" aria-label="文档目录">
+      <p class="toc-title">目　录</p>
+      <ol class="toc-list">
+        <li><a href="#section-1">一、公文格式总体框架</a></li>
+        <li><a href="#section-2">二、"函"写作模板</a></li>
+        <li><a href="#section-3">三、"条例"写作模板</a></li>
+        <li><a href="#section-4">四、公文文种选用速查（15 种）</a></li>
+        <li><a href="#section-5">五、成文与用印规范（通用）</a></li>
+        <li><a href="#section-6">六、附注</a></li>
+      </ol>
+    </nav>
+
+    <div class="gov-doc-body">
+
+      <!-- ============ 一、公文格式总体框架 ============ -->
+      <div id="section-1">
+        <h2>一、公文格式总体框架</h2>
+        <p>一份规范公文在版面上由<strong>版头（眉首）、主体、版记</strong>三部分组成。</p>
+
+        <table class="doc-table">
+          <thead>
+            <tr><th>部分</th><th>包含要素</th><th>位置</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>版头</td><td>份号、密级和保密期限、紧急程度、发文机关标志、发文字号、签发人、分隔线</td><td>首面顶部</td></tr>
+            <tr><td>主体</td><td>标题、主送机关、正文、附件说明、发文机关署名、成文日期、印章、附注</td><td>中间区域</td></tr>
+            <tr><td>版记</td><td>抄送机关、印发机关和印发日期、页码</td><td>末页底部</td></tr>
+          </tbody>
+        </table>
+
+        <h3>（一）页面与版面（GB/T 9704-2012）</h3>
+        <table class="doc-table">
+          <thead>
+            <tr><th>项目</th><th>标准要求</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>用纸</td><td>A4 幅面，210mm×297mm</td></tr>
+            <tr><td>上白边（天头）</td><td>37mm±1mm</td></tr>
+            <tr><td>下白边</td><td>35mm±1mm</td></tr>
+            <tr><td>左白边（订口）</td><td>28mm±1mm</td></tr>
+            <tr><td>右白边（翻口）</td><td>26mm±1mm</td></tr>
+            <tr><td>版心尺寸</td><td>156mm×225mm，每面排 22 行、每行 28 个字</td></tr>
+          </tbody>
+        </table>
+
+        <h3>（二）字体字号速查</h3>
+        <table class="doc-table">
+          <thead>
+            <tr><th>要素</th><th>字体</th><th>字号</th><th>排布要求</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>标题</td><td>小标宋体</td><td>2号</td><td>居中，回行时词意完整、排列对称</td></tr>
+            <tr><td>发文字号</td><td>仿宋体</td><td>3号</td><td>发文机关标志下空二行、居中</td></tr>
+            <tr><td>正文</td><td>仿宋体</td><td>3号</td><td>首行缩进 2 字</td></tr>
+            <tr><td>主送机关</td><td>仿宋体</td><td>3号</td><td>标题下空一行、居左顶格，回行仍顶格</td></tr>
+            <tr><td>一级标题"一、"</td><td>黑体</td><td>3号</td><td>独立成行</td></tr>
+            <tr><td>二级标题"（一）"</td><td>楷体</td><td>3号</td><td>独立成行</td></tr>
+            <tr><td>三级以下"1."（1）</td><td>仿宋体</td><td>3号</td><td>随正文</td></tr>
+            <tr><td>成文日期</td><td>仿宋体</td><td>3号</td><td>右空四字</td></tr>
+            <tr><td>页码</td><td>宋体（半角）</td><td>4号</td><td>版心下边缘之下，数字两侧各一条一字线</td></tr>
+          </tbody>
+        </table>
+
+        <h3>（三）结构层次序数</h3>
+        <table class="doc-template-card">
+          <thead>
+            <tr><th>结构层次序数</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>
+              <p>第一层：一、二、三……</p>
+              <p>第二层：（一）（二）（三）……</p>
+              <p>第三层：1. 2. 3.……</p>
+              <p>第四层：（1）（2）（3）……</p>
+            </td></tr>
+          </tbody>
+        </table>
+        <p class="doc-danger">&nbsp;&nbsp;结构层次序数必须成套使用，不得混用、不得跳级使用。</p>
+      </div>
+
+      <!-- ============ 二、"函"写作模板 ============ -->
+      <div id="section-2">
+        <h2>二、"函"写作模板</h2>
+
+        <table class="doc-note-card">
+          <thead>
+            <tr><th>文种定位</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>
+              <p>&nbsp;&nbsp;<strong>文种定位：</strong>函适用于不相隶属机关之间商洽工作、询问和答复问题、请求批准和答复审批事项。样例参考：云安办函〔2021〕18号（云南省安全生产委员会办公室关于深入推进安全生产专项整治三年行动集中攻坚的函）。</p>
+            </td></tr>
+          </tbody>
+        </table>
+
+        <h3>（一）结构骨架</h3>
+        <table class="doc-template-card">
+          <thead>
+            <tr><th>函结构骨架（××为占位，写作时替换为实际内容）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>
+              <p>【版头】</p>
+              <p>发文机关标志（红头）：×××××（单位全称）＋"函"字样，红色大字居中</p>
+              <p>发文字号：××〔20××〕×号（机关代字〔年份〕序号，年份用六角括号"〔〕"）</p>
+              <p>【主体】</p>
+              <p>标题：×××××（单位全称）关于××××××××的函（发文机关＋事由＋文种）</p>
+              <p>主送机关：××××××，××××××：（顶格，单位间用顿号/逗号，最后用全角冒号）</p>
+              <p>正文：</p>
+              <p>　一、开头（缘由）：为……（依据/目的），……现将有关事项函告如下：</p>
+              <p>　二、主体（事项）：分条陈述</p>
+              <p>　　一、××××××</p>
+              <p>　　二、××××××</p>
+              <p>　　三、××××××</p>
+              <p>　三、结尾（惯用语）：特此函告。／请予函复。／妥否，请函复。</p>
+              <p>附件说明：附件：××××××××（附件名称）</p>
+              <p>【落款】</p>
+              <p>发文机关署名：×××××××</p>
+              <p>成文日期：20××年×月×日（右空四字，加盖印章）</p>
+              <p>附注：（联系人及电话：×××，××××××××××。）</p>
+              <p>【版记】</p>
+              <p>抄送：××××××</p>
+              <p>印发机关：×××××××　　印发日期：20××年×月×日</p>
+            </td></tr>
+          </tbody>
+        </table>
+
+        <h3>（二）函正文常用句式</h3>
+        <table class="doc-table">
+          <thead>
+            <tr><th>场景</th><th>开头句式</th><th>结尾句式</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>商洽工作</td><td>为……，现就××有关事项函商如下</td><td>特此函商，盼予支持</td></tr>
+            <tr><td>询问事项</td><td>为……，特此函询</td><td>请予函复</td></tr>
+            <tr><td>答复事项</td><td>贵单位×××函收悉，经研究，现函复如下</td><td>特此函复</td></tr>
+            <tr><td>请求批准</td><td>为……，现函请××××××</td><td>妥否，请函复</td></tr>
+          </tbody>
+        </table>
+
+        <h3>（三）写作要点与注意事项</h3>
+        <ul>
+          <li><strong>标题：</strong>不能省略事由，不能把"函"误写成"通知"；事由概括要准确、简洁，一行排不下时回行保持词意完整。</li>
+          <li><strong>发文字号：</strong>年份必须加六角括号"〔〕"（如〔2026〕），不能用圆括号或方括号；序号不编虚位（不写"×号"前的0）。</li>
+          <li><strong>主送机关：</strong>多个主送机关时，同级机关用顿号，不同层级用逗号；最后一个机关名后标全角冒号。</li>
+          <li><strong>落款：</strong>有多个发文机关时，署名按顺序排列；成文日期右空四字，与署名居中对齐。</li>
+          <li><strong>语气：</strong>"函"不得用于不相隶属机关之间的"指示性"语气，语气要平等、商洽、得体。</li>
+        </ul>
+      </div>
+
+      <!-- ============ 三、"条例"写作模板 ============ -->
+      <div id="section-3">
+        <h2>三、"条例"写作模板</h2>
+
+        <table class="doc-note-card">
+          <thead>
+            <tr><th>文种定位</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>
+              <p>&nbsp;&nbsp;<strong>文种定位：</strong>条例属于法规性公文，用于对某一方面工作作出较全面、系统的规定，一般由权力机关或行政机关制定发布。样例参考：《住房公积金管理条例》（1999年国务院令第262号发布，历经两次修订）。</p>
+            </td></tr>
+          </tbody>
+        </table>
+
+        <h3>（一）结构骨架</h3>
+        <table class="doc-template-card">
+          <thead>
+            <tr><th>条例结构骨架（××为占位，写作时替换为实际内容）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>
+              <p>【文头】</p>
+              <p>（发布令/公布说明，一般位于标题之上或之下）</p>
+              <p>×××××令</p>
+              <p>第××号</p>
+              <p>《××××××条例》已经×××××××会议于20××年×月×日通过，现予公布，自20××年×月×日起施行。</p>
+              <p>（或置于标题之下）</p>
+              <p>（20××年×月×日×××××××发布　根据20××年×月×日《×××××××的决定》第×次修订）</p>
+              <p>【标题】</p>
+              <p>××××××条例（居中，大号字）</p>
+              <p>【章条结构】</p>
+              <p>第一章　总　　则</p>
+              <p>　第一条　为了……，制定本条例。（立法目的与依据）</p>
+              <p>　第二条　本条例适用于……。（适用范围）</p>
+              <p>　第×条　……（一般性规定）</p>
+              <p>第二章　××××</p>
+              <p>　……</p>
+              <p>第×章　××××</p>
+              <p>　……</p>
+              <p>第×章　附　　则</p>
+              <p>　第×条　本条例自××××年×月×日起施行。（施行日期）</p>
+              <p>　第×条　……（授权条款、废止条款等）</p>
+            </td></tr>
+          </tbody>
+        </table>
+
+        <h3>（二）条文写作规范</h3>
+        <table class="doc-table">
+          <thead>
+            <tr><th>要点</th><th>规范</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>条文编号</td><td>按"第×条"顺序编排，一条一段；条内可分款，款不编号，自然分段</td></tr>
+            <tr><td>款下列项</td><td>用"（一）（二）（三）……"编号，项下再分目用"1. 2. 3.……"</td></tr>
+            <tr><td>立法目的条</td><td>首条句式"为了……，制定本条例"</td></tr>
+            <tr><td>适用范围条</td><td>次条句式"本条例适用于……"</td></tr>
+            <tr><td>附则内容</td><td>施行日期、解释权归属、配套办法授权、原有规定废止等，统一放入"附则"章</td></tr>
+          </tbody>
+        </table>
+
+        <h3>（三）章条示例（骨架）</h3>
+        <table class="doc-template-card">
+          <thead>
+            <tr><th>章条示例（骨架）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>
+              <p>第一章　总　　则</p>
+              <p>第一条　为了加强对××的管理，维护××秩序，促进××发展，制定本条例。</p>
+              <p>第二条　本条例适用于××××××。</p>
+              <p>第三条　××××××××。</p>
+              <p>……</p>
+              <p>第×章　附　　则</p>
+              <p>第×条　本条例自20××年×月×日起施行。</p>
+            </td></tr>
+          </tbody>
+        </table>
+
+        <h3>（四）写作要点与注意事项</h3>
+        <ul>
+          <li><strong>文种区别：</strong>"条例"与"规定""办法"的区别：条例层级最高，内容较全面系统；规定是部分规定；办法是对某项工作的具体管理办法，不得混用文种。</li>
+          <li><strong>章标题虚词空格：</strong>如"总　　则"，章名中间以全角空格补齐，保持各章标题字数对齐（此为版式惯例，非强制国标）。</li>
+          <li><strong>引用法律依据：</strong>上位法依据要准确写全称，不得简写、不得张冠李戴。</li>
+          <li><strong>施行日期条款必备：</strong>条例必须明确施行日期，一般在附则最后一条或单独一条。</li>
+          <li><strong>修订记录：</strong>沿用旧条例修订发布的，须在公布说明中完整载明历次修订情况（发布令号＋修订决定），参考样例：根据2002年3月24日《国务院关于修改〈住房公积金管理条例〉的决定》第一次修订。</li>
+        </ul>
+      </div>
+
+      <!-- ============ 四、公文文种选用速查 ============ -->
+      <div id="section-4">
+        <h2>四、公文文种选用速查（15 种）</h2>
+        <p>依据《党政机关公文处理工作条例》（中办发〔2012〕14号），党政机关公文共 15 种：</p>
+
+        <table class="doc-table">
+          <thead>
+            <tr><th>文种</th><th>适用情形</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>决议</td><td>会议讨论通过的重大决策事项</td></tr>
+            <tr><td>决定</td><td>对重要事项作出决策和部署、奖惩等</td></tr>
+            <tr><td>命令（令）</td><td>公布法规、宣布施行重大强制性措施、嘉奖等</td></tr>
+            <tr><td>公报</td><td>公布重要决定或重大事项</td></tr>
+            <tr><td>公告</td><td>向国内外宣布重要事项或法定事项</td></tr>
+            <tr><td>通告</td><td>在一定范围内公布应当遵守或周知的事项</td></tr>
+            <tr><td>意见</td><td>对重要问题提出见解和处理办法</td></tr>
+            <tr><td>通知</td><td>发布、传达要求下级执行和有关单位周知或执行的事项，批转、转发公文</td></tr>
+            <tr><td>通报</td><td>表彰先进、批评错误、传达重要精神和情况</td></tr>
+            <tr><td>报告</td><td>向上级汇报工作、反映情况、回复上级询问</td></tr>
+            <tr><td>请示</td><td>向上级请求指示、批准</td></tr>
+            <tr><td>批复</td><td>答复下级请示事项</td></tr>
+            <tr><td>议案</td><td>各级人民政府向同级人大或人大常委会提请审议事项</td></tr>
+            <tr><td>函</td><td>不相隶属机关之间商洽工作、询问和答复问题、请求批准和答复审批事项</td></tr>
+            <tr><td>纪要</td><td>记载会议主要情况和议定事项</td></tr>
+          </tbody>
+        </table>
+
+        <p><strong>文种选用原则：</strong>先判断行文关系（上行/平行/下行），再选文种；平行机关之间（含不相隶属机关）往来统一用"函"，不得用"请示""通知"。</p>
+      </div>
+
+      <!-- ============ 五、成文与用印规范 ============ -->
+      <div id="section-5">
+        <h2>五、成文与用印规范（通用）</h2>
+        <table class="doc-table">
+          <thead>
+            <tr><th>要素</th><th>规范</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>成文日期</td><td>用阿拉伯数字标全年、月、日，不编虚位；以负责人签发的日期为准</td></tr>
+            <tr><td>印章</td><td>端正、居中下压成文日期；联合行文时各机关印章按顺序加盖</td></tr>
+            <tr><td>附件</td><td>附件说明位于正文下空一行左空二字，附件名称后不加标点；附件与正文一起装订</td></tr>
+            <tr><td>页码</td><td>4号半角宋体阿拉伯数字，编排在版心下边缘之下，单页码居右空一字、双页码居左空一字</td></tr>
+            <tr><td>特殊情形</td><td>信函格式公文不加版记、不加页码（视单位模板而定）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ============ 六、附注 ============ -->
+      <div id="section-6">
+        <h2>六、附注</h2>
+        <ol class="toc-list">
+          <li>1. 本模板为写作骨架，具体版式以发文单位红头文件模板为准。</li>
+          <li>2. GB/T 9704-2012《党政机关公文格式》为国家标准，实施后如有新版替代，以最新有效版本为准。</li>
+          <li>3. 企业内发文可参照本格式适当简化（如省略版记、密级等要素），但标题、主送、正文、落款、成文日期五要素不可省略。</li>
+        </ol>
+      </div>
+
+    </div>
+
+    <!-- 落款区（模板示例：发文机关署名＋成文日期右空四字） -->
+    <footer class="doc-footer-sign">
+      <p class="doc-caption">（落款示例：发文机关署名居中，成文日期右空四字并加盖印章）</p>
+      <div class="issuer-sign">×××××××（发文机关署名）</div>
+      <div class="doc-date">20××年×月×日</div>
+    </footer>
+
+    <!-- 版记区（模板示例：抄送机关＋印发机关和印发日期） -->
+    <div class="doc-copy-info">抄送：××××××（示例）　　×××××××××办公室　　20××年×月×日印发</div>
+
+  </section>
+</body>
+</html>
